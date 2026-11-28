@@ -90,7 +90,7 @@ def admin_menu():
     markup.add(InlineKeyboardButton("📝 تعديل العروض", callback_data="adm_edit_offers"))
     markup.add(InlineKeyboardButton("🔙 القائمة", callback_data="main_menu"))
     return markup
-    @bot.message_handler(commands=['start'])
+@bot.message_handler(commands=['start'])
 def send_welcome(message):
     user_id = message.from_user.id
     args = message.text.split()
