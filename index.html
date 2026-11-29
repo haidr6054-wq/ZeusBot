@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="theme-color" content="#10051f">
 <meta name="description" content="Golden Tree — لعبة سلوت">
@@ -17,15 +17,13 @@ html,body{width:100%;height:100%;margin:0;background:#080310;color:#fff;font-fam
 body{height:100dvh;min-height:0;overflow:hidden;touch-action:manipulation}
 button{font:inherit}
 .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#10051e}
-.backdrop:before{content:"";position:absolute;inset:-4%;background-image:url('assets/forest.png');background-position:center 52%;background-size:cover;filter:blur(4px) saturate(1.18);opacity:.58;transform:scale(1.06)}
+.backdrop:before{content:"";position:absolute;inset:-4%;background-image:url('forest.png');background-position:center 52%;background-size:cover;filter:blur(4px) saturate(1.18);opacity:.58;transform:scale(1.06)}
 .backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(126,43,179,.38),transparent 54%),linear-gradient(180deg,rgba(5,2,15,.78),rgba(20,5,39,.58) 43%,rgba(5,2,14,.94))}
 .app{position:relative;z-index:1;width:min(100%,760px);height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;margin:0 auto;padding:calc(5px + env(safe-area-inset-top,0px)) 12px calc(5px + var(--safe-bottom));display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(3px,.65dvh,7px)}
-/* Premium title plaque */
 .brand{position:relative;flex:0 0 auto;align-self:center;margin:0 auto;padding:3px;border-radius:18px;background:linear-gradient(135deg,#fff5bc,#d78d22 22%,#fff0a0 49%,#8b480b 75%,#ffd66c);box-shadow:0 0 0 2px #35183f,0 0 18px #eaa82a99,0 7px 16px #0009}
 .brand-inner{border:2px solid #ffe8a2;border-radius:14px;padding:5px 22px 6px;background:linear-gradient(180deg,#351346,#14071f 55%,#2b103c);box-shadow:inset 0 1px 8px #fff3,inset 0 -8px 18px #0008}
 .brand h1{margin:0;direction:ltr;text-align:center;white-space:nowrap;font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,7vw,42px);font-weight:1000;letter-spacing:2px;color:#ffe56c;-webkit-text-stroke:.65px #87410a;text-shadow:0 1px 0 #fff9be,0 3px 0 #a34d09,0 5px 0 #4d1d06,0 0 17px #ffbf33}
 .brand .subtitle{display:block;margin-top:2px;text-align:center;color:#eacb90;font-size:9px;letter-spacing:3px;font-family:Georgia,serif}
-/* cabinet */
 .machine-shell{position:relative;flex:0 0 45dvh;min-height:130px;display:flex;padding:6px;border-radius:27px;background:linear-gradient(145deg,#fff0a5 0%,#ba741d 9%,#371949 20%,#13091f 46%,#5f327a 67%,#f2c65e 94%,#71380b 100%);box-shadow:0 0 0 2px #2a143b,0 0 0 4px #e9c46b,0 12px 28px #000b,0 0 28px #c077ff55,inset 0 2px 5px #fff8,inset 0 -8px 16px #000b}
 .machine-inner{position:relative;flex:1;min-height:0;display:flex;padding:7px;border-radius:19px;border:2px solid #e8c16b;background:linear-gradient(145deg,rgba(46,20,63,.96),rgba(9,4,20,.98) 53%,rgba(52,19,68,.96));box-shadow:inset 0 0 0 2px #452357,inset 0 0 22px #000,0 1px 0 #fff5;}
 .machine-inner:before{content:"";position:absolute;inset:5px;border-radius:14px;border:1px solid #f6d57b55;pointer-events:none}
@@ -57,7 +55,6 @@ button{font:inherit}
 .win-lines .payline-glow{stroke:#ffb92f;stroke-width:7;opacity:.76;filter:drop-shadow(0 0 3px #ffb92f) drop-shadow(0 0 8px #ffd96d);animation:lineReveal 1.05s ease-out forwards}
 .win-lines .payline-core{stroke:#fff7cb;stroke-width:1.8;opacity:.95;filter:drop-shadow(0 0 4px #fff);animation:lineReveal .92s ease-out forwards}
 @keyframes lineReveal{to{stroke-dashoffset:0}}
-/* Result + controls */
 .status-row{flex:0 0 auto;min-height:19px;display:flex;align-items:center;justify-content:center;margin:0;color:#ffe5a1;text-align:center;font-weight:bold;font-size:12px;text-shadow:0 0 10px #ffb52d}
 .win-panel{position:relative;flex:0 0 auto;width:min(100%,440px);min-height:65px;margin:0 auto;padding:5px 12px 6px;text-align:center;border:1px solid #a77b3f;border-radius:14px;background:linear-gradient(180deg,#2b1640ed,#10081cee);box-shadow:inset 0 1px 0 #fff3,0 4px 12px #0006}
 .win-panel:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#fff0a4,transparent)}
@@ -83,7 +80,6 @@ button{font:inherit}
 .balance-value{direction:ltr;font-size:20px;font-weight:900;color:#fff1a0;text-shadow:0 0 10px #ffbe3b}
 .footer-tools{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:0}
 .tool-btn{background:#140a22aa;border:1px solid #72518e;border-radius:20px;color:#d9c8e6;padding:6px 12px;font-size:10px;cursor:pointer}
-/* toast + guide */
 .toast{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;padding:10px 16px;border:1px solid #e4bf6a;border-radius:14px;color:#fff1ba;background:#21102f;box-shadow:0 8px 25px #000b,0 0 15px #ffbd3a44;font-size:12px;white-space:nowrap;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;z-index:40;background:#03010bdc;display:none;place-items:center;padding:18px}
@@ -107,9 +103,8 @@ button{font:inherit}
 .ledger-entry{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #674481;border-radius:10px;background:#160c25;font-size:11px}
 .ledger-entry b{color:#ffe49b}.ledger-entry strong{color:#fff1a5;direction:ltr}
 .close-btn{display:block;width:100%;margin-top:14px;padding:10px;border:1px solid #eac66f;border-radius:12px;background:linear-gradient(180deg,#70418c,#311447);color:#fff;font-weight:bold;cursor:pointer}
-/* Premium 15-second loading sequence with a sequential reel drop */
 .loading-screen{position:fixed;inset:0;z-index:100;height:100dvh;background:#080311;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.2dvh,22px) 16px calc(clamp(12px,2.2dvh,22px) + var(--safe-bottom));transition:opacity .65s ease,visibility .65s ease;overflow:hidden}
-.loading-screen:before{content:"";position:absolute;inset:-4%;background:url('assets/forest.png') center/cover;filter:blur(5px) saturate(1.15);opacity:.35;transform:scale(1.06)}
+.loading-screen:before{content:"";position:absolute;inset:-4%;background:url('forest.png') center/cover;filter:blur(5px) saturate(1.15);opacity:.35;transform:scale(1.06)}
 .loading-screen:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#6e279a55,transparent 58%),linear-gradient(180deg,#080311d9,#11051fe8)}
 .loading-screen.done{opacity:0;visibility:hidden;pointer-events:none}
 .loading-content{position:relative;z-index:1;width:min(100%,620px);display:flex;flex-direction:column;align-items:center}
@@ -135,8 +130,8 @@ button{font:inherit}
 @media(max-height:560px){.app{gap:2px}.brand-inner{padding:2px 14px}.brand h1{font-size:20px}.machine-shell{min-height:96px}.win-panel{min-height:50px}.controls .control{width:38px;height:38px}.controls .control.main{width:58px;height:58px;font-size:30px}.footer-tools{display:none}.loading-reel{height:125px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
+  </head>
+  <body>
 <div class="backdrop" aria-hidden="true"></div>
 
 <div class="loading-screen" id="loadingScreen" role="status" aria-label="تحميل اللعبة">
@@ -175,7 +170,7 @@ button{font:inherit}
     <div class="bet-meta">
       <span class="bet-caption">قيمة الرهان الكلي</span>
       <strong class="bet-value" id="betAmount">30</strong>
-      <span class="bet-tier" id="betTier">المستوى الأول · 1/4</span>
+      <span class="bet-tier" id="betTier"></span>
     </div>
     <button class="bet-step" id="betPlus" type="button" aria-label="زيادة الرهان">＋</button>
   </section>
@@ -187,7 +182,6 @@ button{font:inherit}
   </div>
 
   <div class="balance-card" aria-label="الرصيد">
-    <!-- -->
     <strong class="balance-value" id="balance">0</strong>
   </div>
   <div class="footer-tools"><button class="tool-btn" id="historyBtn" type="button">سجل آخر الجولات</button><div></div></div>
@@ -198,17 +192,13 @@ button{font:inherit}
 <div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
   <div class="dialog">
     <h2 id="guideTitle">دليل Golden Tree</h2>
-    <!-- -->
     <h3>جدول الجوائز · 3 / 4 / 5 رموز</h3>
     <div id="paytableMount"></div>
     <h3>طريقة احتساب الخط</h3>
-    <p>تُحسب الرموز المتطابقة المتتالية من البكرة الأولى إلى اليمين. الشجرات الأربعة رموز Wild وتكمل الرمز الأساسي. عند اجتماع أكثر من شجرة في الخط نفسه يُستخدم أعلى مضاعف فقط. السطر المكوّن من خمس شجرات فقط لا يملك جائزة مستقلة في جدولك المرسل، لذلك لا يُحتسب حالياً.</p>
+    <p>تُحسب الرموز المتطابقة المتتالية من البكرة الأولى إلى اليمين. الشجرات الأربعة رموز Wild وتكمل الرمز الأساسي. عند اجتماع أكثر من شجرة في الخط نفسه يُستخدم أعلى مضاعف فقط.</p>
     <p class="note">ربح الخط = (إجمالي الرهان ÷ 10) × معامل الرمز × أعلى مضاعف شجرة في الخط.</p>
     <h3>خطوط الدفع العشرة</h3>
     <div class="line-grid" id="lineMap"></div>
-    <h3>ملاحظات العشوائية</h3>
-    <!-- -->
-    <!-- -->
     <button class="close-btn" id="closeGuide" type="button">إغلاق</button>
   </div>
 </div>
@@ -219,20 +209,17 @@ button{font:inherit}
     <div class="ledger" id="ledger"><p>لا توجد جولات مسجلة بعد.</p></div>
     <button class="close-btn" id="closeHistory" type="button">إغلاق</button>
   </div>
-</div>
-
-<script>
+  </div>
+  <script>
 (() => {
 'use strict';
 
 const ASSETS = {
-  tree: 'assets/tree.png', tree_x2: 'assets/tree_x2.png', tree_x3: 'assets/tree_x3.png', tree_x5: 'assets/tree_x5.png',
-  seven: 'assets/seven.png', bell: 'assets/bell.png', cherries: 'assets/cherries.png',
-  lemon: 'assets/lemon.png', orange: 'assets/orange.png', grapes: 'assets/grapes.png'
+  tree: 'tree.png', tree_x2: 'tree_x2.png', tree_x3: 'tree_x3.png', tree_x5: 'tree_x5.png',
+  seven: 'seven.png', bell: 'bell.png', cherries: 'cherries.png',
+  lemon: 'lemon.png', orange: 'orange.png', grapes: 'grapes.png'
 };
 const SYMBOLS = Object.keys(ASSETS);
-// Reduced tree frequency. X5 remains 0.20% per cell and is still the rarest tree.
-// Combined tree family: 1.01% per cell (down from 2%).
 const WEIGHTS = { tree: 3.5, tree_x2: 2.5, tree_x3: 2.1, tree_x5: 2, seven: 40, bell: 60, cherries: 100, lemon: 180, orange: 240, grapes: 369.9 };
 const TOTAL_WEIGHT = Object.values(WEIGHTS).reduce((sum, value) => sum + value, 0);
 const TREE_MULTIPLIERS = { tree: 1, tree_x2: 2, tree_x3: 3, tree_x5: 5 };
@@ -244,14 +231,12 @@ const PAY = {
   orange: { 3: 3, 4: 8, 5: 15 },
   grapes: { 3: 3, 4: 8, 5: 15 }
 };
-// Rows: 0 = top, 1 = middle, 2 = bottom. Paths are evaluated left to right.
 const LINES = [
   [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2], [0,1,2,1,0], [2,1,0,1,2],
   [1,0,1,0,1], [1,2,1,2,1], [0,0,1,2,2], [2,2,1,0,0], [0,1,1,1,2]
 ];
 const BETS = [1,3,10,15,30,60,100,150,300,600,1000,1500];
 const DEFAULT_BALANCE = 0;
-const BALANCE_KEY = 'goldenTreeBalance_v2';
 const HISTORY_KEY = 'goldenTreeHistory_v2';
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -260,10 +245,10 @@ const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
 const fmt = n => round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const isTree = symbol => Object.prototype.hasOwnProperty.call(TREE_MULTIPLIERS, symbol);
 
-let tg = window.Telegram?.WebApp; let balance = 0;
+let tg = window.Telegram?.WebApp; 
+let balance = 0;
 let bet = 30;
 let rounds = 0;
-let bestWin = 0;
 let locked = false;
 let soundOn = true;
 let audioContext = null;
@@ -272,29 +257,17 @@ let musicGain = null;
 let sfxGain = null;
 let musicTimer = null;
 let musicStep = 0;
-let lastSpinAt = 0;
 let history = loadHistory();
 let currentGrid = null;
 let winFlashTimer = null;
 
-function loadBalance() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlBalance = urlParams.get('balance');
-  if (urlBalance !== null) {
-    const value = Number(urlBalance);
-    return Number.isFinite(value) && value >= 0 ? value : DEFAULT_BALANCE;
-  }
-  return DEFAULT_BALANCE;
-            }
 function loadHistory() {
   try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(value) ? value.slice(0, 12) : []; }
   catch { return []; }
 }
 function saveState() {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 12)));
-  } catch { }
-  }
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 12))); } catch { }
+}
 function secureUnitRandom() {
   if (window.crypto && window.crypto.getRandomValues) {
     const buffer = new Uint32Array(1);
@@ -314,16 +287,12 @@ function weightedSymbol() {
 function makeGrid() {
   return Array.from({ length: 5 }, () => Array.from({ length: 3 }, () => weightedSymbol()));
 }
-function makeMultipliers(grid) {
-  return grid.map(column => column.map(symbol => TREE_MULTIPLIERS[symbol] || 1));
-}
 function symbolName(symbol) {
   return ({
     tree: 'الشجرة العادية', tree_x2: 'الشجرة ×2', tree_x3: 'الشجرة ×3', tree_x5: 'الشجرة ×5',
     seven: 'الرقم 7', bell: 'الجرس', cherries: 'الكرز', lemon: 'الليمون', orange: 'البرتقال', grapes: 'العنب'
   })[symbol] || symbol;
 }
-
 function createReels() {
   const holder = $('reels');
   holder.replaceChildren();
@@ -356,7 +325,6 @@ function renderGrid(grid) {
     image.alt = symbolName(symbol);
   }));
 }
-
 function evaluate(grid) {
   let total = 0;
   const wins = [];
@@ -364,7 +332,6 @@ function evaluate(grid) {
   for (let lineIndex = 0; lineIndex < LINES.length; lineIndex++) {
     const rows = LINES[lineIndex];
     const sequence = rows.map((row, column) => grid[column][row]);
-    // A five-tree-only line has no standalone payout in the supplied paytable, so it is skipped.
     const target = sequence.find(symbol => !isTree(symbol));
     if (!target) continue;
     let count = 0;
@@ -391,14 +358,10 @@ function evaluate(grid) {
   }
   return { total, wins, treeHits: [...treeHits.values()] };
 }
-
 function updateUI() {
   $('balance').textContent = fmt(balance);
   $('betAmount').textContent = fmt(bet);
   const index = BETS.indexOf(bet);
-  const tier = index < 4 ? 1 : index < 8 ? 2 : 3;
-  const tierPosition = (index % 4) + 1;
-  $('betTier').textContent = '';
   $('spinBtn').disabled = locked || balance < bet;
   $('spinBtn').textContent = locked ? '…' : '↻';
   $('betMinus').disabled = locked || index <= 0;
@@ -426,12 +389,10 @@ function animateWinAmount(target) {
   };
   requestAnimationFrame(frame);
 }
-
-/* Original synthesized audio: no downloaded or copyrighted music is used. */
 function initAudio() {
   if (audioContext) return true;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) { soundOn = false; updateUI(); toast('المتصفح لا يدعم الصوت'); return false; }
+  if (!AudioCtx) { soundOn = false; updateUI(); return false; }
   try {
     audioContext = new AudioCtx();
     masterGain = audioContext.createGain(); masterGain.gain.value = soundOn ? 0.78 : 0;
@@ -439,7 +400,7 @@ function initAudio() {
     sfxGain = audioContext.createGain(); sfxGain.gain.value = 0.78;
     musicGain.connect(masterGain); sfxGain.connect(masterGain); masterGain.connect(audioContext.destination);
     return true;
-  } catch (error) { console.warn('Audio setup unavailable:', error); soundOn = false; updateUI(); return false; }
+  } catch (error) { soundOn = false; updateUI(); return false; }
 }
 function note(freq, startAt, duration, type = 'sine', volume = 0.12, destination = sfxGain, endFreq = null) {
   if (!audioContext || !destination || !soundOn) return;
@@ -495,13 +456,9 @@ function playStopSfx(column, hasTree) {
   const base = 370 + column * 58;
   note(base, now, 0.16, 'triangle', 0.10, sfxGain);
   note(base * 2.02, now + 0.025, 0.22, 'sine', 0.055, sfxGain);
-  if (hasTree) playTreeSfx();
-}
-function playTreeSfx() {
-  if (!soundOn || !audioContext) return;
-  const now = audioContext.currentTime + 0.025;
-  [523.25,659.25,783.99,1046.5,1318.5].forEach((freq, i) => note(freq, now + i * 0.075, 0.42, 'sine', 0.085 - i * 0.008, sfxGain));
-  note(130, now, 0.7, 'sawtooth', 0.06, sfxGain, 55);
+  if (hasTree) {
+    [523.25,659.25,783.99,1046.5,1318.5].forEach((freq, i) => note(freq, now + i * 0.075, 0.42, 'sine', 0.085 - i * 0.008, sfxGain));
+  }
 }
 function playWinSfx() {
   if (!soundOn || !audioContext) return;
@@ -516,7 +473,6 @@ function toggleSound() {
   if (soundOn && masterGain && audioContext) masterGain.gain.setTargetAtTime(0.78, audioContext.currentTime, 0.04);
   updateUI();
 }
-
 function createSmoothPayline(points) {
   if (points.length < 2) return '';
   const vector = (a, b) => ({ x: b.x - a.x, y: b.y - a.y });
@@ -601,10 +557,9 @@ function buildGuide() {
   $('paytableMount').innerHTML = `<table class="pay-table"><thead><tr><th>الرمز</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${order.map(symbol => `<tr><td>${symbolName(symbol)}</td><td>×${PAY[symbol][3]}</td><td>×${PAY[symbol][4]}</td><td>×${PAY[symbol][5]}</td></tr>`).join('')}</tbody></table>`;
   $('lineMap').innerHTML = LINES.map((rows, i) => `<div class="line-map"><b>خط ${i + 1}</b><div class="dots">${rows.map(row => `<span class="dot r${row}"></span>`).join('')}</div></div>`).join('');
 }
-
 async function spin() {
   if (locked) return;
-  if (balance < bet) { toast('الرصيد غير كافٍ'); setStatus('اختر رهاناً أقل'); return; }
+  if (balance < bet) { toast('الرصيد غير كافٍ'); setStatus(''); return; }
   const balanceBefore = balance;
   let settled = false;
   locked = true; updateUI();
@@ -617,9 +572,8 @@ async function spin() {
     setWinAmount(0); $('winLines').classList.remove('show'); $('winLines').replaceChildren();
     document.querySelectorAll('.symbol-cell').forEach(cell => cell.classList.remove('winner', 'tree-hit'));
     
-    balance = round2(balance - bet); updateUI(); if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: -bet})}).catch(e=>console.log(e)); 
-    updateUI();
-    sendToBot('deduct', bet); 
+    balance = round2(balance - bet); updateUI(); 
+    if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: -bet})}).catch(e=>console.log(e)); 
     
     setStatus('');
     const finalGrid = makeGrid();
@@ -652,12 +606,12 @@ async function spin() {
     const result = evaluate(finalGrid);
     const paid = result.total;
     if (paid > 0) {
-  balance = round2(balance + paid); if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: paid})}).catch(e=>console.log(e));
+      balance = round2(balance + paid); 
+      if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: paid})}).catch(e=>console.log(e));
       animateWinAmount(paid);
       setStatus('');
       if (soundOn) playWinSfx();
       highlightWins(result);
-      sendToBot('add', paid); 
     } else {
       setWinAmount(0);
       setStatus('');
@@ -665,20 +619,15 @@ async function spin() {
     settled = true;
     pushHistory({ round: rounds, bet, paid, wins: result.wins.map(win => ({ line: win.line, amount: win.amount, count: win.count, target: win.target, multiplier: win.multiplier })) });
     updateUI(); renderLedger();
-    lastSpinAt = Date.now();
   } catch (error) {
-    console.error('Spin failed:', error);
-    if (!settled) {
-       balance = balanceBefore;
-       sendToBot('add', bet); 
-    }
-    setStatus('حدث خلل غير متوقع؛ تمت حماية رصيد الجولة');
-    toast('تعذر إكمال الدوران؛ لم تُحتسب الجولة');
+    if (!settled) balance = balanceBefore;
+    setStatus('');
+    toast('تعذر إكمال الدوران');
   } finally {
     locked = false;
     updateUI();
   }
-                            }
+}
 function changeBet(direction) {
   if (locked) return;
   const index = BETS.indexOf(bet);
@@ -687,8 +636,6 @@ function changeBet(direction) {
 }
 function openModal(id) { $(id).classList.add('open'); }
 function closeModal(id) { $(id).classList.remove('open'); }
-
-// Loading screen: local asset preload, ~15-second minimum, then a sequential reel stop.
 let loadingAssetRatio = 0;
 function setupLoadingReels() {
   const root = $('loadingReels');
@@ -723,13 +670,13 @@ async function stopLoadingReels() {
     await sleep(400);
   }
 }
-async function preloadAssets() {
-  const entries = Object.entries({ ...ASSETS, forest: 'assets/forest.png' });
+  async function preloadAssets() {
+  const entries = Object.entries({ ...ASSETS, forest: 'forest.png' });
   let loaded = 0;
   const promises = entries.map(([name, path]) => new Promise(resolve => {
     const image = new Image();
     image.onload = async () => {
-      try { if (image.decode) await image.decode(); } catch { /* onload already confirmed the resource */ }
+      try { if (image.decode) await image.decode(); } catch { }
       loaded++;
       loadingAssetRatio = loaded / entries.length;
       resolve({ name, ok: true });
@@ -746,7 +693,13 @@ async function preloadAssets() {
 }
 async function boot() {
   const userId = tg?.initDataUnsafe?.user?.id;
-  if (userId) { try { const r = await fetch('https://zeusbot-ppnw.onrender.com/api/balance?user_id=' + userId); const d = await r.json(); if(d.balance !== undefined) { balance = d.balance; updateUI(); } } catch(e){ console.log('API not ready'); } }
+  if (userId) { 
+    try { 
+      const r = await fetch('https://zeusbot-ppnw.onrender.com/api/balance?user_id=' + userId); 
+      const d = await r.json(); 
+      if(d.balance !== undefined) { balance = d.balance; updateUI(); } 
+    } catch(e){ console.log('API not ready'); } 
+  }
   setupLoadingReels();
   const started = performance.now();
   loadingAssetRatio = 0;
@@ -759,9 +712,7 @@ async function boot() {
     $('loadingProgress').textContent = `${progress}%`;
     $('loadingLabel').textContent = 'جار التحميل...';
   }, 100);
-
-  // Preload and wait at least 11.9s before sequentially landing the five reels.
-  const [failed] = await Promise.all([preloadAssets(), sleep(11900)]);
+      const [failed] = await Promise.all([preloadAssets(), sleep(11900)]);
   clearInterval(loadingMotion);
   await stopLoadingReels();
   await sleep(Math.max(0, 15000 - (performance.now() - started)));
@@ -769,9 +720,8 @@ async function boot() {
 
   $('loadingBar').style.width = '100%';
   $('loadingProgress').textContent = '100%';
-  $('loadingLabel').textContent = failed.length ? 'اكتمل التحميل مع تعذر بعض الصور' : 'اكتمل التحميل...';
-  if (failed.length) $('loadingProgress').textContent = `100% · ${failed.length} ملف لم يُحمّل`;
-
+  $('loadingLabel').textContent = 'اكتمل التحميل...';
+  
   createReels();
   renderGrid(makeGrid());
   buildGuide(); renderLedger(); updateUI();
@@ -788,15 +738,13 @@ $('guideBtn').addEventListener('click', () => openModal('guideModal'));
 $('historyBtn').addEventListener('click', () => { renderLedger(); openModal('historyModal'); });
 $('closeGuide').addEventListener('click', () => closeModal('guideModal'));
 $('closeHistory').addEventListener('click', () => closeModal('historyModal'));
-// 
 ['guideModal','historyModal'].forEach(id => $(id).addEventListener('click', event => { if (event.target === $(id)) closeModal(id); }));
 window.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModal('guideModal'); closeModal('historyModal'); } });
 window.addEventListener('pagehide', stopMusic);
 
 boot().catch(error => {
-  console.error('Golden Tree boot error:', error);
   $('loadingLabel').textContent = 'تعذر تشغيل اللعبة';
-  $('loadingProgress').textContent = 'تحقق من وجود مجلد assets بجانب index.html';
+  $('loadingProgress').textContent = 'تحقق من الصور';
 });
 })();
 </script>
