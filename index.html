@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="theme-color" content="#10051f">
+<meta name="description" content="Golden Tree — لعبة سلوت">
+<title>GOLDEN TREE</title>
+<style>
+:root{
+  color-scheme:dark;--gold:#ffe39a;--gold2:#ffc247;--gold3:#a95a12;--violet:#6e36a1;--ink:#090311;--panel:#160b27;--muted:#c6b4dc;--green:#63e7a7;
+  --safe-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#080310;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+body{height:100dvh;min-height:0;overflow:hidden;touch-action:manipulation}
+button{font:inherit}
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#10051e}
+.backdrop:before{content:"";position:absolute;inset:-4%;background-image:url('assets/forest.png');background-position:center 52%;background-size:cover;filter:blur(4px) saturate(1.18);opacity:.58;transform:scale(1.06)}
+.backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(126,43,179,.38),transparent 54%),linear-gradient(180deg,rgba(5,2,15,.78),rgba(20,5,39,.58) 43%,rgba(5,2,14,.94))}
+.app{position:relative;z-index:1;width:min(100%,760px);height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;margin:0 auto;padding:calc(5px + env(safe-area-inset-top,0px)) 12px calc(5px + var(--safe-bottom));display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(3px,.65dvh,7px)}
+/* Premium title plaque */
+.brand{position:relative;flex:0 0 auto;align-self:center;margin:0 auto;padding:3px;border-radius:18px;background:linear-gradient(135deg,#fff5bc,#d78d22 22%,#fff0a0 49%,#8b480b 75%,#ffd66c);box-shadow:0 0 0 2px #35183f,0 0 18px #eaa82a99,0 7px 16px #0009}
+.brand-inner{border:2px solid #ffe8a2;border-radius:14px;padding:5px 22px 6px;background:linear-gradient(180deg,#351346,#14071f 55%,#2b103c);box-shadow:inset 0 1px 8px #fff3,inset 0 -8px 18px #0008}
+.brand h1{margin:0;direction:ltr;text-align:center;white-space:nowrap;font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,7vw,42px);font-weight:1000;letter-spacing:2px;color:#ffe56c;-webkit-text-stroke:.65px #87410a;text-shadow:0 1px 0 #fff9be,0 3px 0 #a34d09,0 5px 0 #4d1d06,0 0 17px #ffbf33}
+.brand .subtitle{display:block;margin-top:2px;text-align:center;color:#eacb90;font-size:9px;letter-spacing:3px;font-family:Georgia,serif}
+/* cabinet */
+.machine-shell{position:relative;flex:0 0 45dvh;min-height:130px;display:flex;padding:6px;border-radius:27px;background:linear-gradient(145deg,#fff0a5 0%,#ba741d 9%,#371949 20%,#13091f 46%,#5f327a 67%,#f2c65e 94%,#71380b 100%);box-shadow:0 0 0 2px #2a143b,0 0 0 4px #e9c46b,0 12px 28px #000b,0 0 28px #c077ff55,inset 0 2px 5px #fff8,inset 0 -8px 16px #000b}
+.machine-inner{position:relative;flex:1;min-height:0;display:flex;padding:7px;border-radius:19px;border:2px solid #e8c16b;background:linear-gradient(145deg,rgba(46,20,63,.96),rgba(9,4,20,.98) 53%,rgba(52,19,68,.96));box-shadow:inset 0 0 0 2px #452357,inset 0 0 22px #000,0 1px 0 #fff5;}
+.machine-inner:before{content:"";position:absolute;inset:5px;border-radius:14px;border:1px solid #f6d57b55;pointer-events:none}
+.reels-stage{position:relative;flex:1;min-height:0;width:100%;direction:ltr}
+.reels{position:relative;height:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr;perspective:1100px}
+.reel{position:relative;z-index:1;height:100%;min-height:0;max-height:none;overflow:hidden;display:flex;flex-direction:column;justify-content:stretch;border-radius:13px;border:2px solid #e5bd69;background:linear-gradient(180deg,#0d0619,#25103b 48%,#0d0619);box-shadow:inset 0 0 0 2px #604078,inset 0 0 18px #000,0 2px 5px #000b;transform-style:preserve-3d;will-change:transform}
+.reel:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff2,transparent 14%,transparent 84%,#0007),linear-gradient(90deg,#0005,transparent 20%,transparent 80%,#0005)}
+.reel:after{content:"";position:absolute;z-index:2;inset:0;border-radius:10px;box-shadow:inset 0 0 12px #000a;pointer-events:none}
+.symbol-cell{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+.symbol-cell:not(:last-child):after{content:"";position:absolute;bottom:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,#eac66b55,transparent)}
+.symbol-cell img{display:block;width:96%;height:96%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px #000c);transition:filter .2s,transform .2s;pointer-events:none}
+.symbol-cell img[data-symbol^="tree"]{width:84%;height:84%;filter:drop-shadow(0 2px 4px #000d)}
+.reel.rolling{box-shadow:inset 0 0 22px #000,0 0 20px #ad71e8aa;border-color:#ffe6a0}
+.reel.rolling .symbol-cell img{filter:blur(1.8px) brightness(1.22) drop-shadow(0 0 5px #ffcf65);animation:symbolDrift .12s linear infinite}
+.reel.landing{animation:reelDrop .45s cubic-bezier(.16,.9,.28,1.18) both}
+.reel.landing .symbol-cell img{animation:symbolLand .43s cubic-bezier(.16,.85,.28,1.18) both}
+@keyframes symbolDrift{0%{transform:translateY(-38%) scaleY(.84)}50%{transform:translateY(0) scaleY(1.06)}100%{transform:translateY(38%) scaleY(.84)}}
+@keyframes symbolLand{0%{transform:translateY(-42%) scaleY(1.12);filter:brightness(1.8)}65%{transform:translateY(5%) scaleY(.94)}84%{transform:translateY(-2%) scaleY(1.02)}100%{transform:translateY(0) scaleY(1);filter:drop-shadow(0 3px 5px #000b)}}
+@keyframes reelDrop{0%{transform:translateY(-7px)}58%{transform:translateY(4px)}78%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+.symbol-cell.winner{background:radial-gradient(ellipse,rgba(255,224,122,.18),rgba(255,178,38,.045) 48%,transparent 76%)}
+.symbol-cell.winner:before{content:"";position:absolute;z-index:4;inset:4%;border-radius:10px;pointer-events:none;background:linear-gradient(112deg,transparent 20%,rgba(255,250,215,.03) 39%,rgba(255,247,188,.66) 49%,rgba(255,255,255,.12) 56%,transparent 72%);transform:translateX(-125%);animation:winGlint .82s cubic-bezier(.18,.68,.2,1) 1 forwards;mix-blend-mode:screen}
+.symbol-cell.tree-hit{z-index:4}
+.symbol-cell.tree-hit img{position:relative;z-index:5;transform:scale(1.03);filter:drop-shadow(0 0 5px #fff1a3) drop-shadow(0 0 10px #ffbb2d)!important;animation:treeHitReveal .85s ease-out 1 both}
+@keyframes winGlint{0%{opacity:0;transform:translateX(-125%)}18%{opacity:.9}100%{opacity:0;transform:translateX(125%)}}
+@keyframes treeHitReveal{0%{transform:scale(.98);filter:brightness(1.1)}35%{transform:scale(1.06);filter:brightness(1.2) drop-shadow(0 0 10px #fff1a3)}100%{transform:scale(1.03);filter:drop-shadow(0 0 7px #ffd46a)}}
+.win-lines{position:absolute;z-index:6;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+.win-lines.show{display:block}
+.win-lines path{fill:none!important;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.win-lines .payline-glow{stroke:#ffb92f;stroke-width:7;opacity:.76;filter:drop-shadow(0 0 3px #ffb92f) drop-shadow(0 0 8px #ffd96d);animation:lineReveal 1.05s ease-out forwards}
+.win-lines .payline-core{stroke:#fff7cb;stroke-width:1.8;opacity:.95;filter:drop-shadow(0 0 4px #fff);animation:lineReveal .92s ease-out forwards}
+@keyframes lineReveal{to{stroke-dashoffset:0}}
+/* Result + controls */
+.status-row{flex:0 0 auto;min-height:19px;display:flex;align-items:center;justify-content:center;margin:0;color:#ffe5a1;text-align:center;font-weight:bold;font-size:12px;text-shadow:0 0 10px #ffb52d}
+.win-panel{position:relative;flex:0 0 auto;width:min(100%,440px);min-height:65px;margin:0 auto;padding:5px 12px 6px;text-align:center;border:1px solid #a77b3f;border-radius:14px;background:linear-gradient(180deg,#2b1640ed,#10081cee);box-shadow:inset 0 1px 0 #fff3,0 4px 12px #0006}
+.win-panel:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#fff0a4,transparent)}
+.win-label{display:block;color:#d9c2e9;font-size:10px;letter-spacing:1px}
+.win-amount{display:block;direction:ltr;color:#ffe775;font-family:Georgia,serif;font-weight:900;font-size:clamp(25px,7vw,36px);line-height:1.15;text-shadow:0 2px 0 #833c08,0 0 14px #ffba26;min-height:32px}
+.win-unit{font-size:10px;color:#d4c1e7}
+.bet-panel{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto;padding:5px 12px;width:min(100%,390px);border:1px solid #7f5b9a;border-radius:15px;background:linear-gradient(180deg,#29143d,#10081c);box-shadow:inset 0 1px 0 #fff2,0 4px 9px #0006}
+.bet-meta{display:flex;flex-direction:column;align-items:center;min-width:110px}
+.bet-caption{font-size:9px;color:#c9b4dc}
+.bet-value{font-weight:900;font-size:20px;direction:ltr;color:#fff0a5;text-shadow:0 0 10px #ffbd36}
+.bet-tier{font-size:9px;color:#d8b86d}
+.bet-step{width:37px;height:37px;border-radius:50%;border:1px solid #ffe39a;color:#ffe9af;background:radial-gradient(circle at 30% 20%,#865b91,#28103d 72%);box-shadow:0 0 10px #c17aff44,inset 0 1px 0 #fff7;font-weight:900;font-size:22px;cursor:pointer}
+.bet-step:disabled{opacity:.4}
+.controls{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:clamp(18px,7vw,44px);margin:0 auto;direction:ltr}
+.control{width:clamp(46px,12vw,54px);height:clamp(46px,12vw,54px);border-radius:50%;border:2px solid #a983c0;color:#f8e7ff;background:radial-gradient(circle at 30% 24%,#68477b,#1c0d2c 70%);box-shadow:inset 0 2px 5px #fff4,0 6px 13px #0009,0 0 12px #c17aff33;cursor:pointer;font-size:21px}
+.control span{display:block;font-size:8px;color:#d7c6e5;margin-top:1px}
+.control:active,.bet-step:active{transform:translateY(1px) scale(.97)}
+.control.main{width:clamp(72px,19vw,84px);height:clamp(72px,19vw,84px);border:4px solid #ffe8a1;outline:3px solid #5b3475;background:radial-gradient(circle at 34% 24%,#76538a,#210d35 62%,#090411);color:#ffdf83;font-size:43px;text-shadow:0 0 16px #ffc340;box-shadow:inset 0 3px 10px #fff5,0 0 0 2px #af762a,0 0 27px #ffbf3c77,0 8px 18px #000b}
+.control.main:disabled{opacity:.55;cursor:wait}
+.control.sound-off{color:#8d7d9b;filter:grayscale(1)}
+.balance-card{flex:0 0 auto;align-self:center;display:flex;align-items:center;justify-content:center;gap:14px;min-width:min(100%,280px);padding:6px 16px;border-radius:15px;border:2px solid #dbb361;background:linear-gradient(180deg,#321d46ed,#100819f2);box-shadow:inset 0 1px 0 #fff4,0 0 0 2px #28143a,0 5px 15px #0008}
+.balance-title{font-size:11px;color:#dbc8e8}
+.balance-value{direction:ltr;font-size:20px;font-weight:900;color:#fff1a0;text-shadow:0 0 10px #ffbe3b}
+.footer-tools{flex:0 0 auto;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:0}
+.tool-btn{background:#140a22aa;border:1px solid #72518e;border-radius:20px;color:#d9c8e6;padding:6px 12px;font-size:10px;cursor:pointer}
+/* toast + guide */
+.toast{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;padding:10px 16px;border:1px solid #e4bf6a;border-radius:14px;color:#fff1ba;background:#21102f;box-shadow:0 8px 25px #000b,0 0 15px #ffbd3a44;font-size:12px;white-space:nowrap;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:40;background:#03010bdc;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.dialog{width:min(100%,530px);max-height:86svh;overflow:auto;padding:18px;border:1px solid #d5ad61;border-radius:19px;background:linear-gradient(155deg,#321848,#100819 72%);box-shadow:0 0 36px #7e37ac77;color:#f8edff}
+.dialog h2{margin:0 0 12px;color:#ffe18a;text-align:center;font-size:20px}
+.dialog h3{margin:14px 0 7px;color:#ffe4a0;font-size:13px}
+.dialog p,.dialog li{font-size:12px;line-height:1.8;color:#dfd0eb}
+.dialog .note{padding:9px 11px;border:1px solid #8b6b47;border-radius:11px;background:#24142e;color:#f4dfaf}
+.pay-table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+.pay-table th,.pay-table td{padding:7px 4px;border-bottom:1px solid #ffffff18;background:#160c27}
+.pay-table th{color:#ffe08a;background:#342047}
+.pay-table td:first-child{text-align:right;color:#fff0c5;font-weight:bold}
+.line-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.line-map{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px;border:1px solid #684783;border-radius:10px;background:#150a24;font-size:10px}
+.line-map b{color:#ffe3a0;white-space:nowrap}
+.line-map .dots{flex:1;display:flex;justify-content:space-around;direction:ltr}
+.line-map .dot{width:11px;height:11px;border-radius:50%;background:#a36cc5;box-shadow:0 0 6px #ca91ff}
+.line-map .dot.r0{transform:translateY(-4px)}.line-map .dot.r2{transform:translateY(4px)}
+.ledger{display:grid;gap:6px}
+.ledger-entry{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #674481;border-radius:10px;background:#160c25;font-size:11px}
+.ledger-entry b{color:#ffe49b}.ledger-entry strong{color:#fff1a5;direction:ltr}
+.close-btn{display:block;width:100%;margin-top:14px;padding:10px;border:1px solid #eac66f;border-radius:12px;background:linear-gradient(180deg,#70418c,#311447);color:#fff;font-weight:bold;cursor:pointer}
+/* Premium 15-second loading sequence with a sequential reel drop */
+.loading-screen{position:fixed;inset:0;z-index:100;height:100dvh;background:#080311;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,2.2dvh,22px) 16px calc(clamp(12px,2.2dvh,22px) + var(--safe-bottom));transition:opacity .65s ease,visibility .65s ease;overflow:hidden}
+.loading-screen:before{content:"";position:absolute;inset:-4%;background:url('assets/forest.png') center/cover;filter:blur(5px) saturate(1.15);opacity:.35;transform:scale(1.06)}
+.loading-screen:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#6e279a55,transparent 58%),linear-gradient(180deg,#080311d9,#11051fe8)}
+.loading-screen.done{opacity:0;visibility:hidden;pointer-events:none}
+.loading-content{position:relative;z-index:1;width:min(100%,620px);display:flex;flex-direction:column;align-items:center}
+.loading-brand{width:min(88%,520px);display:flex;justify-content:center;margin:0 0 clamp(13px,2.6dvh,23px);padding:clamp(10px,2dvh,16px) 22px;border:4px solid #ffe9a0;border-radius:21px;outline:3px solid #75420e;background:linear-gradient(180deg,#371748,#120720);box-shadow:0 0 0 6px #291238,0 0 25px #ffb72e99,inset 0 0 15px #000b}
+.loading-brand span{direction:ltr;display:block;font:1000 clamp(27px,7.6vw,48px) Georgia,serif;letter-spacing:2px;color:#ffe36c;text-shadow:0 2px 0 #fff6be,0 4px 0 #854009,0 0 16px #ffb92c}
+.loading-machine{width:100%;padding:clamp(10px,2vw,15px);border:6px solid #edcb72;border-radius:31px;background:linear-gradient(145deg,#fff0a4,#9f5b12 12%,#26113a 28%,#10071e 70%,#f2cd72);box-shadow:0 0 0 4px #321744,0 12px 34px #000c,0 0 34px #ffbe3b88,inset 0 0 19px #000d}
+.loading-reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.5vw,9px);direction:ltr;padding:clamp(8px,2vw,12px);border-radius:20px;border:3px solid #e5c372;background:linear-gradient(180deg,#10071e,#090411);box-shadow:inset 0 0 0 2px #58366f,inset 0 0 18px #000}
+.loading-reel{height:clamp(165px,38dvh,260px);min-height:0;display:flex;flex-direction:column;justify-content:space-around;overflow:hidden;border:2px solid #d7ae67;border-radius:13px;background:linear-gradient(180deg,#1a0b2c,#0c0618);box-shadow:inset 0 0 12px #000,0 0 7px #ffdb7b33}
+.loading-reel img{display:block;flex:0 0 33.333%;width:100%;height:33.333%;object-fit:contain;filter:drop-shadow(0 0 5px #ffcd5a);animation:loaderRoll .24s linear infinite;will-change:transform,filter}
+.loading-reel:nth-child(2n) img{animation-duration:.29s}
+.loading-reel.stopping{animation:loaderCabinetDrop .48s cubic-bezier(.16,.9,.28,1.18) both}
+.loading-reel.stopping img{animation:loaderSymbolLand .46s cubic-bezier(.16,.85,.28,1.18) both}
+.loading-reel.stopped img{animation:none;transform:none;filter:drop-shadow(0 0 6px #ffcf5e)}
+@keyframes loaderRoll{0%{transform:translateY(-28%) scaleY(.82);filter:blur(1.3px) brightness(1.35)}50%{transform:translateY(0) scaleY(1.03);filter:blur(.2px) brightness(1.15)}100%{transform:translateY(28%) scaleY(.82);filter:blur(1.3px) brightness(1.35)}}
+@keyframes loaderSymbolLand{0%{transform:translateY(-55%) scaleY(1.12);filter:blur(1.5px) brightness(1.7)}62%{transform:translateY(7%) scaleY(.94);filter:brightness(1.3)}82%{transform:translateY(-2%) scaleY(1.02)}100%{transform:translateY(0) scaleY(1);filter:drop-shadow(0 0 7px #ffda76)}}
+@keyframes loaderCabinetDrop{0%{transform:translateY(-8px)}58%{transform:translateY(4px)}80%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+.loading-bar-frame{width:88%;height:21px;margin-top:clamp(17px,3.2dvh,27px);padding:3px;border:2px solid #f4d77d;border-radius:20px;background:#160a25;box-shadow:0 0 0 3px #5c3570,0 0 19px #ffbd3c77;overflow:hidden}
+.loading-bar{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#a5570e,#ffd35d,#fff1a5,#ffad26);box-shadow:0 0 12px #ffcf59;transition:width .15s linear}
+.loading-label{margin-top:14px;color:#ffe6a0;font-size:clamp(16px,4.2vw,22px);font-weight:bold;text-shadow:0 0 12px #ffae23}
+.loading-progress{margin-top:7px;color:#d3c0e4;font-size:12px;direction:ltr;letter-spacing:.5px}
+@media(max-height:720px){.app{gap:3px;padding-top:calc(3px + env(safe-area-inset-top,0px));padding-bottom:calc(3px + var(--safe-bottom))}.brand .subtitle{display:none}.brand-inner{padding:4px 18px}.brand h1{font-size:clamp(21px,6vw,31px)}.machine-shell{min-height:116px;padding:5px}.machine-inner{padding:5px}.status-row{min-height:16px;font-size:10px}.win-panel{min-height:57px;padding:3px 10px}.win-label,.win-unit{font-size:9px}.win-amount{font-size:clamp(22px,6vw,29px);min-height:26px}.bet-panel{padding:3px 9px}.bet-step{width:33px;height:33px}.bet-value{font-size:18px}.controls{gap:clamp(18px,7vw,34px)}.control{width:43px;height:43px}.control.main{width:66px;height:66px;font-size:36px}.balance-card{min-height:44px;padding:4px 13px}.balance-value{font-size:18px}.tool-btn{padding:4px 10px;font-size:9px}.loading-brand{margin-bottom:12px;padding:8px 18px}.loading-machine{padding:8px}.loading-reel{height:clamp(145px,34dvh,200px)}.loading-bar-frame{margin-top:15px}}
+@media(max-width:390px){.app{padding-inline:8px}.machine-shell{border-radius:23px}.reels{gap:4px}.reel{border-radius:10px}.line-grid{grid-template-columns:1fr}}
+@media(max-height:560px){.app{gap:2px}.brand-inner{padding:2px 14px}.brand h1{font-size:20px}.machine-shell{min-height:96px}.win-panel{min-height:50px}.controls .control{width:38px;height:38px}.controls .control.main{width:58px;height:58px;font-size:30px}.footer-tools{display:none}.loading-reel{height:125px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="loading-screen" id="loadingScreen" role="status" aria-label="تحميل اللعبة">
+  <div class="loading-content">
+    <div class="loading-brand"><span>GOLDEN TREE</span></div>
+    <div class="loading-machine">
+      <div class="loading-reels" id="loadingReels" aria-hidden="true"></div>
+    </div>
+    <div class="loading-bar-frame"><div class="loading-bar" id="loadingBar"></div></div>
+    <div class="loading-label" id="loadingLabel">جاري تحميل الرموز...</div>
+    <div class="loading-progress" id="loadingProgress">0%</div>
+  </div>
+</div>
+
+<main class="app" id="app" aria-label="لعبة Golden Tree">
+  <header class="brand"><div class="brand-inner"><h1>GOLDEN TREE</h1><span class="subtitle">MAGIC FOREST • GOLDEN REELS</span></div></header>
+
+  <section class="machine-shell" aria-label="ماكينة بخمس بكرات وثلاثة صفوف">
+    <div class="machine-inner">
+      <div class="reels-stage">
+        <div class="reels" id="reels"></div>
+        <svg class="win-lines" id="winLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-row" id="statusText" aria-live="polite"></div>
+  <section class="win-panel" aria-label="الربح الحالي">
+    <span class="win-label">الربح في هذه الجولة</span>
+    <strong class="win-amount" id="winAmount">0</strong>
+    <span class="win-unit">نقطة</span>
+  </section>
+
+  <section class="bet-panel" aria-label="اختيار الرهان">
+    <button class="bet-step" id="betMinus" type="button" aria-label="تقليل الرهان">−</button>
+    <div class="bet-meta">
+      <span class="bet-caption">قيمة الرهان الكلي</span>
+      <strong class="bet-value" id="betAmount">30</strong>
+      <span class="bet-tier" id="betTier">المستوى الأول · 1/4</span>
+    </div>
+    <button class="bet-step" id="betPlus" type="button" aria-label="زيادة الرهان">＋</button>
+  </section>
+
+  <div class="controls" aria-label="عناصر التحكم">
+    <button class="control" id="soundBtn" type="button" aria-label="تشغيل أو إيقاف الصوت">♫<span>الصوت</span></button>
+    <button class="control main" id="spinBtn" type="button" aria-label="تدوير البكرات">↻</button>
+    <button class="control" id="guideBtn" type="button" aria-label="دليل اللعبة">ⓘ<span>الدليل</span></button>
+  </div>
+
+  <div class="balance-card" aria-label="الرصيد">
+    <!-- -->
+    <strong class="balance-value" id="balance">0</strong>
+  </div>
+  <div class="footer-tools"><button class="tool-btn" id="historyBtn" type="button">سجل آخر الجولات</button><div></div></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="dialog">
+    <h2 id="guideTitle">دليل Golden Tree</h2>
+    <!-- -->
+    <h3>جدول الجوائز · 3 / 4 / 5 رموز</h3>
+    <div id="paytableMount"></div>
+    <h3>طريقة احتساب الخط</h3>
+    <p>تُحسب الرموز المتطابقة المتتالية من البكرة الأولى إلى اليمين. الشجرات الأربعة رموز Wild وتكمل الرمز الأساسي. عند اجتماع أكثر من شجرة في الخط نفسه يُستخدم أعلى مضاعف فقط. السطر المكوّن من خمس شجرات فقط لا يملك جائزة مستقلة في جدولك المرسل، لذلك لا يُحتسب حالياً.</p>
+    <p class="note">ربح الخط = (إجمالي الرهان ÷ 10) × معامل الرمز × أعلى مضاعف شجرة في الخط.</p>
+    <h3>خطوط الدفع العشرة</h3>
+    <div class="line-grid" id="lineMap"></div>
+    <h3>ملاحظات العشوائية</h3>
+    <!-- -->
+    <!-- -->
+    <button class="close-btn" id="closeGuide" type="button">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+  <div class="dialog">
+    <h2 id="historyTitle">سجل آخر الجولات</h2>
+    <div class="ledger" id="ledger"><p>لا توجد جولات مسجلة بعد.</p></div>
+    <button class="close-btn" id="closeHistory" type="button">إغلاق</button>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+const ASSETS = {
+  tree: 'assets/tree.png', tree_x2: 'assets/tree_x2.png', tree_x3: 'assets/tree_x3.png', tree_x5: 'assets/tree_x5.png',
+  seven: 'assets/seven.png', bell: 'assets/bell.png', cherries: 'assets/cherries.png',
+  lemon: 'assets/lemon.png', orange: 'assets/orange.png', grapes: 'assets/grapes.png'
+};
+const SYMBOLS = Object.keys(ASSETS);
+// Reduced tree frequency. X5 remains 0.20% per cell and is still the rarest tree.
+// Combined tree family: 1.01% per cell (down from 2%).
+const WEIGHTS = { tree: 3.5, tree_x2: 2.5, tree_x3: 2.1, tree_x5: 2, seven: 40, bell: 60, cherries: 100, lemon: 180, orange: 240, grapes: 369.9 };
+const TOTAL_WEIGHT = Object.values(WEIGHTS).reduce((sum, value) => sum + value, 0);
+const TREE_MULTIPLIERS = { tree: 1, tree_x2: 2, tree_x3: 3, tree_x5: 5 };
+const PAY = {
+  seven: { 3: 20, 4: 50, 5: 150 },
+  bell: { 3: 10, 4: 30, 5: 80 },
+  cherries: { 3: 6, 4: 20, 5: 40 },
+  lemon: { 3: 3, 4: 8, 5: 15 },
+  orange: { 3: 3, 4: 8, 5: 15 },
+  grapes: { 3: 3, 4: 8, 5: 15 }
+};
+// Rows: 0 = top, 1 = middle, 2 = bottom. Paths are evaluated left to right.
+const LINES = [
+  [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2], [0,1,2,1,0], [2,1,0,1,2],
+  [1,0,1,0,1], [1,2,1,2,1], [0,0,1,2,2], [2,2,1,0,0], [0,1,1,1,2]
+];
+const BETS = [1,3,10,15,30,60,100,150,300,600,1000,1500];
+const DEFAULT_BALANCE = 0;
+const BALANCE_KEY = 'goldenTreeBalance_v2';
+const HISTORY_KEY = 'goldenTreeHistory_v2';
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const fmt = n => round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const isTree = symbol => Object.prototype.hasOwnProperty.call(TREE_MULTIPLIERS, symbol);
+
+let tg = window.Telegram?.WebApp; let balance = 0;
+let bet = 30;
+let rounds = 0;
+let bestWin = 0;
+let locked = false;
+let soundOn = true;
+let audioContext = null;
+let masterGain = null;
+let musicGain = null;
+let sfxGain = null;
+let musicTimer = null;
+let musicStep = 0;
+let lastSpinAt = 0;
+let history = loadHistory();
+let currentGrid = null;
+let winFlashTimer = null;
+
+function loadBalance() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlBalance = urlParams.get('balance');
+  if (urlBalance !== null) {
+    const value = Number(urlBalance);
+    return Number.isFinite(value) && value >= 0 ? value : DEFAULT_BALANCE;
+  }
+  return DEFAULT_BALANCE;
+            }
+function loadHistory() {
+  try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(value) ? value.slice(0, 12) : []; }
+  catch { return []; }
+}
+function saveState() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 12)));
+  } catch { }
+  }
+function secureUnitRandom() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const buffer = new Uint32Array(1);
+    window.crypto.getRandomValues(buffer);
+    return buffer[0] / 4294967296;
+  }
+  return Math.random();
+}
+function weightedSymbol() {
+  let cursor = secureUnitRandom() * TOTAL_WEIGHT;
+  for (const symbol of SYMBOLS) {
+    cursor -= WEIGHTS[symbol];
+    if (cursor < 0) return symbol;
+  }
+  return 'grapes';
+}
+function makeGrid() {
+  return Array.from({ length: 5 }, () => Array.from({ length: 3 }, () => weightedSymbol()));
+}
+function makeMultipliers(grid) {
+  return grid.map(column => column.map(symbol => TREE_MULTIPLIERS[symbol] || 1));
+}
+function symbolName(symbol) {
+  return ({
+    tree: 'الشجرة العادية', tree_x2: 'الشجرة ×2', tree_x3: 'الشجرة ×3', tree_x5: 'الشجرة ×5',
+    seven: 'الرقم 7', bell: 'الجرس', cherries: 'الكرز', lemon: 'الليمون', orange: 'البرتقال', grapes: 'العنب'
+  })[symbol] || symbol;
+}
+
+function createReels() {
+  const holder = $('reels');
+  holder.replaceChildren();
+  for (let column = 0; column < 5; column++) {
+    const reel = document.createElement('div');
+    reel.className = 'reel';
+    reel.dataset.column = String(column);
+    for (let row = 0; row < 3; row++) {
+      const cell = document.createElement('div');
+      cell.className = 'symbol-cell';
+      cell.dataset.row = String(row);
+      const image = document.createElement('img');
+      image.alt = 'رمز لعبة';
+      image.draggable = false;
+      image.decoding = 'async';
+      cell.append(image);
+      reel.append(cell);
+    }
+    holder.append(reel);
+  }
+}
+function renderGrid(grid) {
+  currentGrid = grid;
+  grid.forEach((column, c) => column.forEach((symbol, r) => {
+    const cell = $('reels').children[c].children[r];
+    cell.classList.remove('winner', 'tree-hit');
+    const image = cell.querySelector('img');
+    image.src = ASSETS[symbol];
+    image.dataset.symbol = symbol;
+    image.alt = symbolName(symbol);
+  }));
+}
+
+function evaluate(grid) {
+  let total = 0;
+  const wins = [];
+  const treeHits = new Map();
+  for (let lineIndex = 0; lineIndex < LINES.length; lineIndex++) {
+    const rows = LINES[lineIndex];
+    const sequence = rows.map((row, column) => grid[column][row]);
+    // A five-tree-only line has no standalone payout in the supplied paytable, so it is skipped.
+    const target = sequence.find(symbol => !isTree(symbol));
+    if (!target) continue;
+    let count = 0;
+    for (const symbol of sequence) {
+      if (symbol === target || isTree(symbol)) count++;
+      else break;
+    }
+    if (count < 3) continue;
+    const coefficient = PAY[target]?.[count] || 0;
+    if (!coefficient) continue;
+    const usedTrees = [];
+    for (let column = 0; column < count; column++) {
+      const symbol = grid[column][rows[column]];
+      if (isTree(symbol)) {
+        const item = { column, row: rows[column], symbol, multiplier: TREE_MULTIPLIERS[symbol] };
+        usedTrees.push(item);
+        treeHits.set(`${column}-${rows[column]}`, item);
+      }
+    }
+    const highestMultiplier = usedTrees.length ? Math.max(...usedTrees.map(tree => tree.multiplier)) : 1;
+    const amount = round2((bet / 10) * coefficient * highestMultiplier);
+    total = round2(total + amount);
+    wins.push({ line: lineIndex, rows: rows.slice(0, count), count, target, coefficient, multiplier: highestMultiplier, amount, trees: usedTrees });
+  }
+  return { total, wins, treeHits: [...treeHits.values()] };
+}
+
+function updateUI() {
+  $('balance').textContent = fmt(balance);
+  $('betAmount').textContent = fmt(bet);
+  const index = BETS.indexOf(bet);
+  const tier = index < 4 ? 1 : index < 8 ? 2 : 3;
+  const tierPosition = (index % 4) + 1;
+  $('betTier').textContent = '';
+  $('spinBtn').disabled = locked || balance < bet;
+  $('spinBtn').textContent = locked ? '…' : '↻';
+  $('betMinus').disabled = locked || index <= 0;
+  $('betPlus').disabled = locked || index >= BETS.length - 1;
+  $('soundBtn').classList.toggle('sound-off', !soundOn);
+  $('soundBtn').querySelector('span').textContent = soundOn ? 'الصوت' : 'صامت';
+}
+let toastTimer = null;
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2300);
+}
+function setStatus(message) { $('statusText').textContent = message; }
+function setWinAmount(value) { $('winAmount').textContent = fmt(value); }
+function animateWinAmount(target) {
+  const start = performance.now();
+  const duration = 1050;
+  const frame = now => {
+    const progress = clamp((now - start) / duration, 0, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    setWinAmount(target * eased);
+    if (progress < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* Original synthesized audio: no downloaded or copyrighted music is used. */
+function initAudio() {
+  if (audioContext) return true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) { soundOn = false; updateUI(); toast('المتصفح لا يدعم الصوت'); return false; }
+  try {
+    audioContext = new AudioCtx();
+    masterGain = audioContext.createGain(); masterGain.gain.value = soundOn ? 0.78 : 0;
+    musicGain = audioContext.createGain(); musicGain.gain.value = 0.22;
+    sfxGain = audioContext.createGain(); sfxGain.gain.value = 0.78;
+    musicGain.connect(masterGain); sfxGain.connect(masterGain); masterGain.connect(audioContext.destination);
+    return true;
+  } catch (error) { console.warn('Audio setup unavailable:', error); soundOn = false; updateUI(); return false; }
+}
+function note(freq, startAt, duration, type = 'sine', volume = 0.12, destination = sfxGain, endFreq = null) {
+  if (!audioContext || !destination || !soundOn) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const filter = audioContext.createBiquadFilter();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(Math.max(30, freq), startAt);
+  if (endFreq) oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), startAt + duration);
+  filter.type = 'lowpass'; filter.frequency.setValueAtTime(Math.min(9000, Math.max(600, freq * 5)), startAt);
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), startAt + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+  oscillator.connect(filter); filter.connect(gain); gain.connect(destination);
+  oscillator.start(startAt); oscillator.stop(startAt + duration + 0.04);
+}
+function startMusic() {
+  initAudio();
+  if (!audioContext || !soundOn) return;
+  if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  if (musicTimer) return;
+  const melody = [392,494,587,659,587,494,440,494,392,494,587,784,659,587,494,440];
+  const bass = [98,98,123.47,123.47,110,110,82.4,82.4];
+  const stepMs = 250;
+  musicStep = 0;
+  const schedule = () => {
+    if (!audioContext || !soundOn || !musicGain) return;
+    const now = audioContext.currentTime + 0.035;
+    const m = melody[musicStep % melody.length];
+    note(m, now, 0.19, 'triangle', 0.045, musicGain);
+    if (musicStep % 2 === 0) note(m * 2, now + 0.02, 0.12, 'sine', 0.018, musicGain);
+    if (musicStep % 4 === 0) {
+      const b = bass[(musicStep / 2) % bass.length | 0];
+      note(b, now, 0.43, 'sawtooth', 0.055, musicGain, b * 0.96);
+      note(b * 1.5, now + 0.015, 0.22, 'sine', 0.02, musicGain);
+    }
+    musicStep++;
+  };
+  schedule();
+  musicTimer = setInterval(schedule, stepMs);
+}
+function stopMusic() { if (musicTimer) clearInterval(musicTimer); musicTimer = null; }
+function playSpinSfx() {
+  if (!soundOn) return;
+  if (!initAudio() || !audioContext) return; if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  const now = audioContext.currentTime + 0.025;
+  note(440, now, 0.78, 'sawtooth', 0.055, sfxGain, 125);
+  note(660, now, 0.48, 'triangle', 0.025, sfxGain, 180);
+}
+function playStopSfx(column, hasTree) {
+  if (!soundOn || !audioContext) return;
+  const now = audioContext.currentTime + 0.02;
+  const base = 370 + column * 58;
+  note(base, now, 0.16, 'triangle', 0.10, sfxGain);
+  note(base * 2.02, now + 0.025, 0.22, 'sine', 0.055, sfxGain);
+  if (hasTree) playTreeSfx();
+}
+function playTreeSfx() {
+  if (!soundOn || !audioContext) return;
+  const now = audioContext.currentTime + 0.025;
+  [523.25,659.25,783.99,1046.5,1318.5].forEach((freq, i) => note(freq, now + i * 0.075, 0.42, 'sine', 0.085 - i * 0.008, sfxGain));
+  note(130, now, 0.7, 'sawtooth', 0.06, sfxGain, 55);
+}
+function playWinSfx() {
+  if (!soundOn || !audioContext) return;
+  const now = audioContext.currentTime + 0.035;
+  [523.25,659.25,783.99,1046.5,1318.5].forEach((freq, i) => note(freq, now + i * 0.105, 0.48, 'triangle', 0.1, sfxGain));
+  note(261.63, now, 0.8, 'sine', 0.07, sfxGain);
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  if (soundOn) { initAudio(); if (audioContext?.state === 'suspended') audioContext.resume().catch(() => {}); startMusic(); }
+  else { stopMusic(); if (masterGain && audioContext) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.04); }
+  if (soundOn && masterGain && audioContext) masterGain.gain.setTargetAtTime(0.78, audioContext.currentTime, 0.04);
+  updateUI();
+}
+
+function createSmoothPayline(points) {
+  if (points.length < 2) return '';
+  const vector = (a, b) => ({ x: b.x - a.x, y: b.y - a.y });
+  const scale = (v, k) => ({ x: v.x * k, y: v.y * k });
+  let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const tangent1 = scale(vector(p0, p2), 1 / 6);
+    const tangent2 = scale(vector(p1, p3), 1 / 6);
+    const c1 = { x: p1.x + tangent1.x, y: p1.y + tangent1.y };
+    const c2 = { x: p2.x - tangent2.x, y: p2.y - tangent2.y };
+    d += ` C ${c1.x.toFixed(2)} ${c1.y.toFixed(2)}, ${c2.x.toFixed(2)} ${c2.y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+  return d;
+}
+function createWinLines(wins) {
+  const svg = $('winLines');
+  svg.replaceChildren();
+  if (!wins.length) { svg.classList.remove('show'); return; }
+  const stage = svg.parentElement.getBoundingClientRect();
+  if (!stage.width || !stage.height) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  for (const win of wins) {
+    const points = win.rows.map((row, column) => {
+      const cell = $('reels').children[column].children[row].getBoundingClientRect();
+      return {
+        x: ((cell.left + cell.width / 2 - stage.left) / stage.width) * 500,
+        y: ((cell.top + cell.height / 2 - stage.top) / stage.height) * 300
+      };
+    });
+    const d = createSmoothPayline(points);
+    const glow = document.createElementNS(ns, 'path');
+    glow.setAttribute('d', d);
+    glow.setAttribute('class', 'payline-glow');
+    glow.setAttribute('fill', 'none');
+    const core = document.createElementNS(ns, 'path');
+    core.setAttribute('d', d);
+    core.setAttribute('class', 'payline-core');
+    core.setAttribute('fill', 'none');
+    svg.append(glow, core);
+    const glowLength = glow.getTotalLength();
+    glow.style.strokeDasharray = String(glowLength);
+    glow.style.strokeDashoffset = String(glowLength);
+    const coreLength = core.getTotalLength();
+    core.style.strokeDasharray = String(coreLength);
+    core.style.strokeDashoffset = String(coreLength);
+  }
+  svg.classList.add('show');
+}
+function highlightWins(result) {
+  for (const win of result.wins) {
+    for (let column = 0; column < win.count; column++) {
+      const cell = $('reels').children[column].children[win.rows[column]];
+      cell.classList.add('winner');
+      if (isTree(currentGrid[column][win.rows[column]])) cell.classList.add('tree-hit');
+    }
+  }
+  createWinLines(result.wins);
+  clearTimeout(winFlashTimer);
+  winFlashTimer = setTimeout(() => {
+    document.querySelectorAll('.symbol-cell.winner, .symbol-cell.tree-hit').forEach(cell => cell.classList.remove('winner', 'tree-hit'));
+    $('winLines').classList.remove('show');
+    $('winLines').replaceChildren();
+  }, 1900);
+}
+function pushHistory(entry) {
+  history.unshift(entry); history = history.slice(0, 12); saveState();
+}
+function renderLedger() {
+  const mount = $('ledger');
+  if (!history.length) { mount.innerHTML = '<p>لا توجد جولات مسجلة بعد.</p>'; return; }
+  mount.innerHTML = history.map(item => {
+    const detail = item.wins?.length ? `${item.wins.length} خطوط فائزة` : 'لم يظهر خط فائز';
+    return `<div class="ledger-entry"><span><b>الجولة ${item.round}</b><br><small>${detail}</small></span><strong>${fmt(item.paid)} نقطة</strong></div>`;
+  }).join('');
+}
+function buildGuide() {
+  const order = ['seven','bell','cherries','lemon','orange','grapes'];
+  $('paytableMount').innerHTML = `<table class="pay-table"><thead><tr><th>الرمز</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${order.map(symbol => `<tr><td>${symbolName(symbol)}</td><td>×${PAY[symbol][3]}</td><td>×${PAY[symbol][4]}</td><td>×${PAY[symbol][5]}</td></tr>`).join('')}</tbody></table>`;
+  $('lineMap').innerHTML = LINES.map((rows, i) => `<div class="line-map"><b>خط ${i + 1}</b><div class="dots">${rows.map(row => `<span class="dot r${row}"></span>`).join('')}</div></div>`).join('');
+}
+
+async function spin() {
+  if (locked) return;
+  if (balance < bet) { toast('الرصيد غير كافٍ'); setStatus('اختر رهاناً أقل'); return; }
+  const balanceBefore = balance;
+  let settled = false;
+  locked = true; updateUI();
+  try {
+    initAudio();
+    if (soundOn && audioContext) {
+      if (masterGain) masterGain.gain.setTargetAtTime(0.78, audioContext.currentTime, 0.04);
+      startMusic(); playSpinSfx();
+    }
+    setWinAmount(0); $('winLines').classList.remove('show'); $('winLines').replaceChildren();
+    document.querySelectorAll('.symbol-cell').forEach(cell => cell.classList.remove('winner', 'tree-hit'));
+    
+    balance = round2(balance - bet); updateUI(); if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: -bet})}).catch(e=>console.log(e)); 
+    updateUI();
+    sendToBot('deduct', bet); 
+    
+    setStatus('');
+    const finalGrid = makeGrid();
+    const columns = [...$('reels').children];
+    await Promise.all(columns.map(async (reel, column) => {
+      reel.classList.remove('landing'); reel.classList.add('rolling');
+      const duration = 1000 + column * 200;
+      const start = performance.now();
+      while (performance.now() - start < duration) {
+        for (let row = 0; row < 3; row++) {
+          const symbol = weightedSymbol();
+          const image = reel.children[row].querySelector('img');
+          image.src = ASSETS[symbol]; image.dataset.symbol = symbol; image.alt = symbolName(symbol);
+        }
+        await sleep(45);
+      }
+      reel.classList.remove('rolling');
+      for (let row = 0; row < 3; row++) {
+        const symbol = finalGrid[column][row];
+        const image = reel.children[row].querySelector('img');
+        image.src = ASSETS[symbol]; image.dataset.symbol = symbol; image.alt = symbolName(symbol);
+      }
+      reel.classList.add('landing');
+      if (soundOn) playStopSfx(column, finalGrid[column].some(isTree));
+      await sleep(200);
+      reel.classList.remove('landing');
+    }));
+    renderGrid(finalGrid);
+    rounds++;
+    const result = evaluate(finalGrid);
+    const paid = result.total;
+    if (paid > 0) {
+  balance = round2(balance + paid); if(tg?.initDataUnsafe?.user?.id) fetch('https://zeusbot-ppnw.onrender.com/api/update_balance', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({user_id: tg.initDataUnsafe.user.id, amount: paid})}).catch(e=>console.log(e));
+      animateWinAmount(paid);
+      setStatus('');
+      if (soundOn) playWinSfx();
+      highlightWins(result);
+      sendToBot('add', paid); 
+    } else {
+      setWinAmount(0);
+      setStatus('');
+    }
+    settled = true;
+    pushHistory({ round: rounds, bet, paid, wins: result.wins.map(win => ({ line: win.line, amount: win.amount, count: win.count, target: win.target, multiplier: win.multiplier })) });
+    updateUI(); renderLedger();
+    lastSpinAt = Date.now();
+  } catch (error) {
+    console.error('Spin failed:', error);
+    if (!settled) {
+       balance = balanceBefore;
+       sendToBot('add', bet); 
+    }
+    setStatus('حدث خلل غير متوقع؛ تمت حماية رصيد الجولة');
+    toast('تعذر إكمال الدوران؛ لم تُحتسب الجولة');
+  } finally {
+    locked = false;
+    updateUI();
+  }
+                            }
+function changeBet(direction) {
+  if (locked) return;
+  const index = BETS.indexOf(bet);
+  bet = BETS[clamp(index + direction, 0, BETS.length - 1)];
+  updateUI();
+}
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+
+// Loading screen: local asset preload, ~15-second minimum, then a sequential reel stop.
+let loadingAssetRatio = 0;
+function setupLoadingReels() {
+  const root = $('loadingReels');
+  root.replaceChildren();
+  for (let column = 0; column < 5; column++) {
+    const reel = document.createElement('div');
+    reel.className = 'loading-reel';
+    reel.dataset.column = String(column);
+    for (let row = 0; row < 3; row++) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.draggable = false;
+      image.src = ASSETS[weightedSymbol()];
+      reel.append(image);
+    }
+    root.append(reel);
+  }
+}
+function shuffleLoadingReels() {
+  document.querySelectorAll('.loading-reel:not(.stopped):not(.stopping)').forEach(reel => {
+    [...reel.children].forEach(image => { image.src = ASSETS[weightedSymbol()]; });
+  });
+}
+async function stopLoadingReels() {
+  const reels = [...document.querySelectorAll('.loading-reel')];
+  for (const reel of reels) {
+    [...reel.children].forEach(image => { image.src = ASSETS[weightedSymbol()]; });
+    reel.classList.add('stopping');
+    await sleep(200);
+    reel.classList.remove('stopping');
+    reel.classList.add('stopped');
+    await sleep(400);
+  }
+}
+async function preloadAssets() {
+  const entries = Object.entries({ ...ASSETS, forest: 'assets/forest.png' });
+  let loaded = 0;
+  const promises = entries.map(([name, path]) => new Promise(resolve => {
+    const image = new Image();
+    image.onload = async () => {
+      try { if (image.decode) await image.decode(); } catch { /* onload already confirmed the resource */ }
+      loaded++;
+      loadingAssetRatio = loaded / entries.length;
+      resolve({ name, ok: true });
+    };
+    image.onerror = () => {
+      loaded++;
+      loadingAssetRatio = loaded / entries.length;
+      resolve({ name, ok: false });
+    };
+    image.src = path;
+  }));
+  const results = await Promise.all(promises);
+  return results.filter(result => !result.ok).map(result => result.name);
+}
+async function boot() {
+  const userId = tg?.initDataUnsafe?.user?.id;
+  if (userId) { try { const r = await fetch('https://zeusbot-ppnw.onrender.com/api/balance?user_id=' + userId); const d = await r.json(); if(d.balance !== undefined) { balance = d.balance; updateUI(); } } catch(e){ console.log('API not ready'); } }
+  setupLoadingReels();
+  const started = performance.now();
+  loadingAssetRatio = 0;
+  const loadingMotion = setInterval(shuffleLoadingReels, 105);
+  const progressMotion = setInterval(() => {
+    const elapsed = performance.now() - started;
+    const timeRatio = clamp(elapsed / 15000, 0, 1);
+    const progress = Math.min(99, Math.round((timeRatio * 0.82 + loadingAssetRatio * 0.18) * 100));
+    $('loadingBar').style.width = `${progress}%`;
+    $('loadingProgress').textContent = `${progress}%`;
+    $('loadingLabel').textContent = 'جار التحميل...';
+  }, 100);
+
+  // Preload and wait at least 11.9s before sequentially landing the five reels.
+  const [failed] = await Promise.all([preloadAssets(), sleep(11900)]);
+  clearInterval(loadingMotion);
+  await stopLoadingReels();
+  await sleep(Math.max(0, 15000 - (performance.now() - started)));
+  clearInterval(progressMotion);
+
+  $('loadingBar').style.width = '100%';
+  $('loadingProgress').textContent = '100%';
+  $('loadingLabel').textContent = failed.length ? 'اكتمل التحميل مع تعذر بعض الصور' : 'اكتمل التحميل...';
+  if (failed.length) $('loadingProgress').textContent = `100% · ${failed.length} ملف لم يُحمّل`;
+
+  createReels();
+  renderGrid(makeGrid());
+  buildGuide(); renderLedger(); updateUI();
+  await sleep(420);
+  $('loadingScreen').classList.add('done');
+  setTimeout(() => $('loadingScreen').remove(), 720);
+}
+
+$('spinBtn').addEventListener('click', spin);
+$('betPlus').addEventListener('click', () => changeBet(1));
+$('betMinus').addEventListener('click', () => changeBet(-1));
+$('soundBtn').addEventListener('click', toggleSound);
+$('guideBtn').addEventListener('click', () => openModal('guideModal'));
+$('historyBtn').addEventListener('click', () => { renderLedger(); openModal('historyModal'); });
+$('closeGuide').addEventListener('click', () => closeModal('guideModal'));
+$('closeHistory').addEventListener('click', () => closeModal('historyModal'));
+// 
+['guideModal','historyModal'].forEach(id => $(id).addEventListener('click', event => { if (event.target === $(id)) closeModal(id); }));
+window.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModal('guideModal'); closeModal('historyModal'); } });
+window.addEventListener('pagehide', stopMusic);
+
+boot().catch(error => {
+  console.error('Golden Tree boot error:', error);
+  $('loadingLabel').textContent = 'تعذر تشغيل اللعبة';
+  $('loadingProgress').textContent = 'تحقق من وجود مجلد assets بجانب index.html';
+});
+})();
+</script>
+</body>
+</html>
