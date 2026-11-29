@@ -8,14 +8,14 @@ import dns.resolver
 from datetime import datetime
 from bson.objectid import ObjectId
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
-from flask import Flask
+from flask import Flask, request, jsonify
 
 dns.resolver.default_resolver = dns.resolver.Resolver(configure=False)
 dns.resolver.default_resolver.nameservers = ['8.8.8.8', '1.1.1.1']
 
 TOKEN = '9012919309:AAHqSb1QYGlhP_XGMP1QuaUbq1dNptv6d6g'
 ADMIN_ID = 8671779120
-WEBAPP_URL = 'https://example.com' 
+WEBAPP_URL = 'https://zeus-slot-project.vercel.app/index.html'
 SUPPORT_USER = '@ZeusOfficialGames_support'
 MONGO_URI = "mongodb+srv://zeus_admin:ZeusPassword123@cluster0.bradmb2.mongodb.net/?retryWrites=true&w=majority"
 
@@ -58,9 +58,10 @@ def history_menu():
     markup.add(InlineKeyboardButton("🔙 القائمة الرئيسية", callback_data="main_menu"))
     return markup
 
-def games_menu():
+def games_menu(user_id, balance):
+    url = f"{WEBAPP_URL}?user_id={user_id}&balance={balance}"
     markup = InlineKeyboardMarkup()
-    markup.add(InlineKeyboardButton("🎮 دخول الى الالعاب", web_app=WebAppInfo(url=WEBAPP_URL)))
+    markup.add(InlineKeyboardButton("🎮 دخول الى الالعاب", web_app=WebAppInfo(url=url)))
     markup.add(InlineKeyboardButton("💰 شحن رصيد الألعاب", callback_data="dep_games"), InlineKeyboardButton("📥 سحب رصيد الألعاب", callback_data="wd_games"))
     markup.add(InlineKeyboardButton("🔙 القائمة الرئيسية", callback_data="main_menu"))
     return markup
@@ -90,7 +91,7 @@ def admin_menu():
     markup.add(InlineKeyboardButton("📝 تعديل العروض", callback_data="adm_edit_offers"))
     markup.add(InlineKeyboardButton("🔙 القائمة", callback_data="main_menu"))
     return markup
-@bot.message_handler(commands=['start'])
+    @bot.message_handler(commands=['start'])
 def send_welcome(message):
     user_id = message.from_user.id
     args = message.text.split()
@@ -147,7 +148,7 @@ def handle_query(call):
 
     if call.data == "games":
         text = f"🎮 قائمة الألعاب:\n\nالرصيد الأساسي: {user['balance']} ل.س\nرصيد الألعاب: {user['game_balance']} ل.س\n\nاختر من القائمة:"
-        bot.edit_message_text(chat_id=call.message.chat.id, message_id=call.message.message_id, text=text, reply_markup=games_menu())
+        bot.edit_message_text(chat_id=call.message.chat.id, message_id=call.message.message_id, text=text, reply_markup=games_menu(user_id, user['game_balance']))
     elif call.data == "dep_games":
         msg = bot.send_message(call.message.chat.id, "أدخل المبلغ الذي تريد تحويله من (الرصيد الأساسي) إلى (رصيد الألعاب):")
         bot.register_next_step_handler(msg, process_transfer_to_games)
@@ -404,6 +405,47 @@ app = Flask(__name__)
 def health_check():
     return "Bot is running!", 200
 
+@app.after_request
+def after_request(response):
+    response.headers.add('Access-Control-Allow-Origin', '*')
+    response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
+    response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
+    return response
+
+@app.route('/api/balance', methods=['POST'])
+def update_balance():
+    data = request.json
+    if not data:
+        return jsonify({"status": "error", "message": "No data provided"}), 400
+    user_id = data.get('userId')
+    action = data.get('action')
+    amount = data.get('amount')
+    if not user_id or not action or amount is None:
+        return jsonify({"status": "error", "message": "Missing parameters"}), 400
+    try:
+        user_id = int(user_id)
+        amount = float(amount)
+    except ValueError:
+        return jsonify({"status": "error", "message": "Invalid parameter types"}), 400
+    if action == 'deduct':
+        users_col.update_one({"user_id": user_id}, {"$inc": {"game_balance": -amount}})
+        add_transaction(user_id, "لعب في السلوت", -amount)
+    elif action == 'add':
+        users_col.update_one({"user_id": user_id}, {"$inc": {"game_balance": amount}})
+        add_transaction(user_id, "أرباح السلوت", amount)
+            user = get_user(user_id)
+    return jsonify({"status": "success", "new_balance": user.get('game_balance', 0) if user else 0})
+
+@app.route('/api/get_balance', methods=['GET'])
+def get_balance():
+    user_id = request.args.get('userId')
+    if not user_id:
+        return jsonify({"status": "error", "message": "Missing userId"}), 400
+    user = get_user(int(user_id))
+    if not user:
+        return jsonify({"status": "error", "message": "User not found"}), 404
+    return jsonify({"status": "success", "balance": user.get('game_balance', 0)})
+
 def run_bot():
     print("Bot is polling...")
     bot.infinity_polling(timeout=20, long_polling_timeout=15)
@@ -414,3 +456,4 @@ if __name__ == "__main__":
     bot_thread.start()
     port = int(os.environ.get("PORT", 8080))
     app.run(host='0.0.0.0', port=port)
+    
