@@ -362,18 +362,21 @@
     renderGames();
     initializeTelegram();
   </script>
-            <script>
+  <script>
+window.onload = function() {
     const urlParams = new URLSearchParams(window.location.search);
     const balance = urlParams.get('balance');
-    const userId = urlParams.get('user_id');
-
+    
     if (balance) {
-        // ضع هنا الـ ID الخاص بالعنصر الذي يظهر فيه الرصيد في ملفك
-        const balanceElement = document.getElementById('balance-id');
-        if (balanceElement) {
-            balanceElement.innerText = balance;
+        const allElements = document.querySelectorAll('*');
+        for (let el of allElements) {
+            if (el.childNodes.length > 0 && el.childNodes[0].nodeType === 3 && el.childNodes[0].nodeValue.includes('الرصيد')) {
+                el.childNodes[0].nodeValue = el.childNodes[0].nodeValue.replace('الرصيد', 'الرصيد: ' + balance);
+                break; 
+            }
         }
     }
-            </script>
+};
+  </script>
 </body>
 </html>
