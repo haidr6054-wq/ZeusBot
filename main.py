@@ -15,7 +15,7 @@ dns.resolver.default_resolver.nameservers = ['8.8.8.8', '1.1.1.1']
 
 TOKEN = '9012919309:AAHqSb1QYGlhP_XGMP1QuaUbq1dNptv6d6g'
 ADMIN_ID = 8671779120
-WEBAPP_URL = 'https://zeus-slot-project.vercel.app/index.html'
+WEBAPP_URL = 'https://haidr6054-wq.github.io/ZeusBot/'
 SUPPORT_USER = '@ZeusOfficialGames_support'
 MONGO_URI = "mongodb+srv://zeus_admin:ZeusPassword123@cluster0.bradmb2.mongodb.net/?retryWrites=true&w=majority"
 
