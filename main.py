@@ -91,7 +91,7 @@ def admin_menu():
     markup.add(InlineKeyboardButton("📝 تعديل العروض", callback_data="adm_edit_offers"))
     markup.add(InlineKeyboardButton("🔙 القائمة", callback_data="main_menu"))
     return markup
-    @bot.message_handler(commands=['start'])
+@bot.message_handler(commands=['start'])
 def send_welcome(message):
     user_id = message.from_user.id
     args = message.text.split()
@@ -433,7 +433,7 @@ def update_balance():
     elif action == 'add':
         users_col.update_one({"user_id": user_id}, {"$inc": {"game_balance": amount}})
         add_transaction(user_id, "أرباح السلوت", amount)
-            user = get_user(user_id)
+    user = get_user(user_id)
     return jsonify({"status": "success", "new_balance": user.get('game_balance', 0) if user else 0})
 
 @app.route('/api/get_balance', methods=['GET'])
