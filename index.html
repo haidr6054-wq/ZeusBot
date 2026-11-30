@@ -362,5 +362,18 @@
     renderGames();
     initializeTelegram();
   </script>
+            <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const balance = urlParams.get('balance');
+    const userId = urlParams.get('user_id');
+
+    if (balance) {
+        // ضع هنا الـ ID الخاص بالعنصر الذي يظهر فيه الرصيد في ملفك
+        const balanceElement = document.getElementById('balance-id');
+        if (balanceElement) {
+            balanceElement.innerText = balance;
+        }
+    }
+            </script>
 </body>
 </html>
